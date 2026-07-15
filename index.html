@@ -3,27 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>011y Dashboard v1.0.0</title>
+    <title>Sentinel Dash - Infra & Telemetry Pro</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="app-layout">
-        <!-- Sidebar -->
         <aside class="sidebar">
             <div class="brand">
                 <span class="brand-icon">⚡</span>
-                <h1>011y-Dash</h1>
+                <h1>Sentinel Dash</h1>
             </div>
             <nav class="menu">
-                <a href="#" class="active">Visão Geral</a>
-                <a href="#">Métricas</a>
-                <a href="#">Logs de Rede</a>
-                <a href="#">Alertas</a>
-                <a href="#">Configurações</a>
+                <a href="#" class="active" data-target="visao-geral">Visão Geral</a>
+                <a href="#" data-target="metricas">Métricas</a>
+                <a href="#" data-target="logs-rede">Logs de Rede</a>
+                <a href="#" data-target="alertas">Alertas</a>
+                <a href="#" data-target="configuracoes">Configurações</a>
             </nav>
         </aside>
 
-        <!-- Topbar -->
         <header class="topbar">
             <div class="search-box">
                 <input type="text" placeholder="Buscar métricas, nós ou logs...">
@@ -33,68 +31,298 @@
             </div>
         </header>
 
-        <!-- Conteúdo Principal -->
         <main class="content-area">
-            <div class="dashboard-header">
-                <h2>Visão Geral do Sistema</h2>
-                <span class="status-badge">● Sistema Operacional</span>
-            </div>
+            
+            <div id="visao-geral" class="tab-content active-tab">
+                <div class="dashboard-header">
+                    <h2>Visão Geral do Sistema</h2>
+                    <span class="status-badge">● Sistema Operacional</span>
+                </div>
 
-            <!-- Grid de KPIs -->
-            <div class="kpi-grid">
-                <div class="kpi-card">
-                    <h3>Uptime Servidores</h3>
-                    <div class="value">99.99%</div>
-                    <div class="trend positive">↑ 0.01%</div>
-                </div>
-                <div class="kpi-card">
-                    <h3>Latência Média (p95)</h3>
-                    <div class="value">42ms</div>
-                    <div class="trend negative">↓ 5ms</div>
-                </div>
-                <div class="kpi-card">
-                    <h3>Requisições / seg</h3>
-                    <div class="value">12,450</div>
-                    <div class="trend positive">↑ 1,200</div>
-                </div>
-                <div class="kpi-card">
-                    <h3>Taxa de Erro (5xx)</h3>
-                    <div class="value alert">0.15%</div>
-                    <div class="trend danger">↑ 0.05%</div>
-                </div>
-            </div>
-
-            <!-- Seção do Gráfico -->
-            <div class="chart-section">
-                <h3>Tráfego de Rede vs CPU</h3>
-                <div class="chart-mock">
-                    <div class="bar" style="height: 60%"></div>
-                    <div class="bar" style="height: 80%"></div>
-                    <div class="bar" style="height: 40%"></div>
-                    <div class="bar" style="height: 90%"></div>
-                    <div class="bar" style="height: 50%"></div>
-                    <div class="bar" style="height: 70%"></div>
-                    <div class="bar" style="height: 30%"></div>
-                </div>
-            </div>
-
-            <!-- Seção de Logs -->
-            <div class="logs-section">
-                <h3>Logs de Eventos Recentes</h3>
-                <div class="log-list">
-                    <div class="log-item error">
-                        <span class="timestamp">10:45:21</span>
-                        <span class="service">[auth-service]</span>
-                        <span class="message">Connection timeout to database</span>
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <h3>Uptime Servidores</h3>
+                        <div class="value">99.99%</div>
+                        <div class="trend positive">↑ 0.01%</div>
                     </div>
-                    <div class="log-item info">
-                        <span class="timestamp">10:45:19</span>
-                        <span class="service">[payment-api]</span>
-                        <span class="message">Healthcheck passed</span>
+                    <div class="kpi-card">
+                        <h3>Latência Média (p95)</h3>
+                        <div class="value">42ms</div>
+                        <div class="trend negative">↓ 5ms</div>
+                    </div>
+                    <div class="kpi-card">
+                        <h3>Requisições / seg</h3>
+                        <div class="value">12,450</div>
+                        <div class="trend positive">↑ 1,200</div>
+                    </div>
+                    <div class="kpi-card">
+                        <h3>Taxa de Erro (5xx)</h3>
+                        <div class="value alert">0.15%</div>
+                        <div class="trend danger">↑ 0.05%</div>
                     </div>
                 </div>
+
+                <div class="chart-section">
+                    <h3>Tráfego de Rede vs CPU</h3>
+                    <div class="chart-mock">
+                        <div class="bar" style="height: 60%"></div>
+                        <div class="bar" style="height: 80%"></div>
+                        <div class="bar" style="height: 40%"></div>
+                        <div class="bar" style="height: 90%"></div>
+                        <div class="bar" style="height: 50%"></div>
+                        <div class="bar" style="height: 70%"></div>
+                        <div class="bar" style="height: 30%"></div>
+                    </div>
+                </div>
+
+                <div class="logs-section">
+                    <h3>Logs de Eventos Recentes</h3>
+                    <div class="log-list">
+                        <div class="log-item error">
+                            <span class="timestamp">10:45:21</span>
+                            <span class="service">[auth-service]</span>
+                            <span class="message">Connection timeout to database</span>
+                        </div>
+                        <div class="log-item info">
+                            <span class="timestamp">10:45:19</span>
+                            <span class="service">[payment-api]</span>
+                            <span class="message">Healthcheck passed</span>
+                        </div>
+                    </div>
+                </div>
             </div>
+
+            <div id="metricas" class="tab-content">
+                <div class="dashboard-header">
+                    <h2>Métricas Detalhadas de Infraestrutura</h2>
+                    <span class="status-badge" style="color: var(--accent-blue); background: rgba(56,189,248,0.1);">● Atualização 1s</span>
+                </div>
+
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <h3>Uso de Memória RAM</h3>
+                        <div class="value">64.2 <span style="font-size: 1rem">GB</span></div>
+                        <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 50%; background: var(--accent-blue);"></div></div>
+                        <span class="text-muted">128 GB Disponíveis</span>
+                    </div>
+                    <div class="kpi-card">
+                        <h3>Armazenamento NVMe</h3>
+                        <div class="value">1.2 <span style="font-size: 1rem">TB</span></div>
+                        <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 30%; background: var(--accent-green);"></div></div>
+                        <span class="text-muted">4 TB Total (30% Em Uso)</span>
+                    </div>
+                    <div class="kpi-card">
+                        <h3>Carga de Banco (PostgreSQL)</h3>
+                        <div class="value alert">85%</div>
+                        <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 85%; background: var(--accent-red);"></div></div>
+                        <span class="text-muted">Alerta de Pico I/O</span>
+                    </div>
+                    <div class="kpi-card">
+                        <h3>Cache Hit (Redis)</h3>
+                        <div class="value" style="color: var(--accent-green)">98.4%</div>
+                        <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 98.4%; background: var(--accent-green);"></div></div>
+                        <span class="text-muted">Ótima Eficiência</span>
+                    </div>
+                </div>
+
+                <div class="chart-section">
+                    <h3>Throughput de Disco (Leitura vs Escrita em MB/s)</h3>
+                    <div class="chart-mock" style="height: 150px; align-items: center;">
+                        <div style="width: 100%; border-bottom: 2px dashed var(--border-color); position: relative;">
+                            <span style="position: absolute; top: -25px; color: var(--text-muted); font-size: 0.8rem;">Pico Média: 450 MB/s</span>
+                        </div>
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.875rem; margin-top: 1rem;">O tráfego de gravação está estável nos últimos 60 minutos em todos os clusters de Kubernetes.</p>
+                </div>
+            </div>
+
+            <div id="logs-rede" class="tab-content">
+                <div class="dashboard-header">
+                    <h2>Auditoria e Logs de Rede Ao Vivo</h2>
+                    <div class="filter-buttons">
+                        <button class="btn-filter active">Todos</button>
+                        <button class="btn-filter">Erros (5xx)</button>
+                        <button class="btn-filter">Avisos (4xx)</button>
+                        <button class="btn-filter">Sucesso (2xx)</button>
+                    </div>
+                </div>
+
+                <div class="logs-section" style="padding: 0.5rem 1.5rem;">
+                    <div class="log-list">
+                        <div class="log-item error">
+                            <span class="timestamp">10:52:01</span>
+                            <span class="service" style="color: var(--accent-red)">[500 ERROR]</span>
+                            <span class="message">POST /api/v1/checkout - Timeout on payment gateway response (IP: 189.45.12.9)</span>
+                        </div>
+                        <div class="log-item info">
+                            <span class="timestamp">10:51:55</span>
+                            <span class="service">[200 OK]</span>
+                            <span class="message">GET /api/v1/products/list - Payload: 4.2kb - Latency: 18ms</span>
+                        </div>
+                        <div class="log-item warn" style="border-left: 4px solid #facc15;">
+                            <span class="timestamp">10:51:40</span>
+                            <span class="service" style="color: #facc15;">[429 WARN]</span>
+                            <span class="message">Rate limit exceeded for IP: 45.33.21.8 - Throttling requests</span>
+                        </div>
+                        <div class="log-item info">
+                            <span class="timestamp">10:51:12</span>
+                            <span class="service">[201 CREATED]</span>
+                            <span class="message">POST /api/v1/users/register - New account registered successfully</span>
+                        </div>
+                        <div class="log-item info">
+                            <span class="timestamp">10:50:05</span>
+                            <span class="service">[200 OK]</span>
+                            <span class="message">GET /healthcheck - All microservices operational</span>
+                        </div>
+                        <div class="log-item error">
+                            <span class="timestamp">10:48:22</span>
+                            <span class="service" style="color: var(--accent-red)">[502 BAD GATEWAY]</span>
+                            <span class="message">GET /cdn/stream/v2 - Upstream server dropped connection prematurely</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="alertas" class="tab-content">
+                <div class="dashboard-header">
+                    <h2>Central de Alertas e Incidentes</h2>
+                    <span class="status-badge" style="color: var(--accent-red); background: rgba(248,113,113,0.1);">⚠️ 2 Críticos Requerem Atenção</span>
+                </div>
+
+                <div class="alerts-container">
+                    <div class="alert-card critical">
+                        <div class="alert-header">
+                            <span class="alert-tag crit">CRÍTICO</span>
+                            <span class="timestamp">Disparado há 12 minutos</span>
+                        </div>
+                        <h3>Temperatura Elevada no Cluster US-East (Node-04)</h3>
+                        <p>A temperatura da CPU ultrapassou o limiar de segurança de 85°C atingindo 89°C. Risco de thermal throttling.</p>
+                        <div class="alert-actions">
+                            <button class="btn-action primary">Reconhecer (Ack)</button>
+                            <button class="btn-action">Ver Diagnóstico</button>
+                        </div>
+                    </div>
+
+                    <div class="alert-card warning">
+                        <div class="alert-header">
+                            <span class="alert-tag warn">AVISO</span>
+                            <span class="timestamp">Disparado há 2 horas</span>
+                        </div>
+                        <h3>Certificado SSL Expira em Breve</h3>
+                        <p>O certificado TLS/SSL do domínio principal (api.sentinel-dash.com) vai expirar em 14 dias. A renovação automática via Let's Encrypt falhou.</p>
+                        <div class="alert-actions">
+                            <button class="btn-action primary">Tentar Renovar Agora</button>
+                        </div>
+                    </div>
+
+                    <div class="alert-card resolved">
+                        <div class="alert-header">
+                            <span class="alert-tag res">RESOLVIDO</span>
+                            <span class="timestamp">Resolvido hoje às 08:30</span>
+                        </div>
+                        <h3>Mitigação de Ataque DDoS Concluída</h3>
+                        <p>Ataque volumétrico de 45 Gbps direcionado à borda foi absorvido e mitigado automaticamente pelo Cloudflare Magic Transit.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="configuracoes" class="tab-content">
+                <div class="dashboard-header">
+                    <h2>Configurações do Painel e Telemetria</h2>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3>Preferências de Monitoramento</h3>
+                        <div class="form-group">
+                            <label>Taxa de Atualização dos Gráficos (Polling)</label>
+                            <select class="form-control">
+                                <option>Tempo Real (1 segundo)</option>
+                                <option selected>Padrão (5 segundos)</option>
+                                <option>Economia de Dados (30 segundos)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Retenção de Logs no Disco</label>
+                            <select class="form-control">
+                                <option>7 dias</option>
+                                <option selected>30 dias (Recomendado)</option>
+                                <option>90 dias (Requer Storage Pro)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>Chave de API (Ingestão do OpenTelemetry)</h3>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1rem;">Utilize esta chave para enviar métricas e traces do seu backend via agente OTLP.</p>
+                        <div class="form-group">
+                            <label>Token de Acesso Live</label>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <input type="text" class="form-control" value="sentinel_live_998877665544332211aabbcc" readonly style="color: var(--accent-green); font-family: monospace;">
+                                <button class="btn-action primary" onclick="alert('Chave copiada!')">Copiar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="settings-card" style="grid-column: 1 / -1;">
+                        <h3>Canais de Notificação</h3>
+                        <div class="toggle-list">
+                            <label class="toggle-item">
+                                <input type="checkbox" checked>
+                                <span>Enviar alertas críticos para o canal <strong>#ops-incidentes</strong> no Slack</span>
+                            </label>
+                            <label class="toggle-item">
+                                <input type="checkbox" checked>
+                                <span>Acionar PagerDuty para plantonista em incidentes 5xx prolongados</span>
+                            </label>
+                            <label class="toggle-item">
+                                <input type="checkbox">
+                                <span>Resumo diário de performance via E-mail às 08:00</span>
+                            </label>
+                        </div>
+                        <button class="btn-action primary" style="margin-top: 1.5rem; background: var(--accent-green); color: #000; font-weight: bold;">Salvar Alterações</button>
+                    </div>
+                </div>
+            </div>
+
         </main>
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuLinks = document.querySelectorAll('.menu a');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            menuLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault(); // Evita recarregar a página
+                    
+                    // Remove a classe 'active' de todos os botões do menu
+                    menuLinks.forEach(l => l.classList.remove('active'));
+                    // Esconde todas as abas
+                    tabContents.forEach(t => t.classList.remove('active-tab'));
+                    
+                    // Ativa o link clicado
+                    link.classList.add('active');
+                    
+                    // Pega o ID da aba no data-target e mostra na tela
+                    const targetId = link.getAttribute('data-target');
+                    const targetTab = document.getElementById(targetId);
+                    if (targetTab) {
+                        targetTab.classList.add('active-tab');
+                    }
+                });
+            });
+
+            // Efeito visual interativo nos botões de filtro dos Logs
+            const filterBtns = document.querySelectorAll('.btn-filter');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                });
+            });
+        });
+    </script>
 </body>
 </html>
