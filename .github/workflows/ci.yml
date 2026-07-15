@@ -1,0 +1,20 @@
+name: CI Validate
+
+on:
+  pull_request:
+    branches: [develop, main]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone do Repositório
+        uses: actions/checkout@v3
+
+      - name: Validate Code
+        run: |
+          echo "Simulando teste automatizado do código..."
+          echo "Verificando estrutura de arquivos HTML e CSS..."
+          test -f index.html || (echo "Erro: index.html não encontrado" && exit 1)
+          test -f style.css || (echo "Erro: style.css não encontrado" && exit 1)
+          echo "Validação concluída com sucesso!"
